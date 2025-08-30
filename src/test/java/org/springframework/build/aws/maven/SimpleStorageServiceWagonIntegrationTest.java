@@ -25,6 +25,7 @@ import org.apache.maven.wagon.WagonException;
 import org.apache.maven.wagon.authentication.AuthenticationInfo;
 import org.apache.maven.wagon.repository.Repository;
 import org.junit.Test;
+import static org.junit.Assume.assumeTrue;
 import org.mockito.ArgumentCaptor;
 
 import java.io.File;
@@ -66,18 +67,22 @@ public final class SimpleStorageServiceWagonIntegrationTest {
 
     @Test
     public void regionConnections() throws WagonException {
-        SimpleStorageServiceWagon remoteConnectingWagon = new SimpleStorageServiceWagon();
+    // Skip integration if AWS credentials are not supplied in system properties
+    assumeTrue("Skipping S3 integration tests - set access.key and secret.key system properties",
+        System.getProperty("access.key") != null && System.getProperty("secret.key") != null);
 
-        AuthenticationInfo authenticationInfo = new AuthenticationInfo();
-        authenticationInfo.setUserName(System.getProperty("access.key"));
-        authenticationInfo.setPassword(System.getProperty("secret.key"));
+    SimpleStorageServiceWagon remoteConnectingWagon = new SimpleStorageServiceWagon();
 
-        for (String bucket : getBuckets()) {
-            Repository repository = new Repository("test", String.format("s3://%s/", bucket));
-            remoteConnectingWagon.connectToRepository(repository, authenticationInfo, null);
-            assertNotNull(remoteConnectingWagon.getFileList(""));
-            remoteConnectingWagon.disconnectFromRepository();
-        }
+    AuthenticationInfo authenticationInfo = new AuthenticationInfo();
+    authenticationInfo.setUserName(System.getProperty("access.key"));
+    authenticationInfo.setPassword(System.getProperty("secret.key"));
+
+    for (String bucket : getBuckets()) {
+        Repository repository = new Repository("test", String.format("s3://%s/", bucket));
+        remoteConnectingWagon.connectToRepository(repository, authenticationInfo, null);
+        assertNotNull(remoteConnectingWagon.getFileList(""));
+        remoteConnectingWagon.disconnectFromRepository();
+    }
     }
 
     private List<String> getBuckets() {

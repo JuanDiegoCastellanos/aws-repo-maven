@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.springframework.build.aws.maven;
+package com.mobilcash.aws.maven;
 
 import com.amazonaws.AmazonServiceException;
 import com.amazonaws.services.s3.AmazonS3;

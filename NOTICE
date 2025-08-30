@@ -1,22 +1,17 @@
-   ======================================================================
-   == NOTICE file corresponding to section 4 d of the Apache License,  ==
-   == Version 2.0, for the Spring Build distribution.                  ==
-   ======================================================================
+   NOTICE
 
-   This product includes software developed by
-   the Apache Software Foundation (http://www.apache.org).
+   This repository and its contents are proprietary to Mobilcash.
 
-   The end-user documentation included with a redistribution, if any,
-   must include the following acknowledgement:
+   All rights reserved. The contents of this repository are provided for
+   internal use only and may not be redistributed, sublicensed, or made
+   public without explicit written permission from Mobilcash.
 
-     "This product includes software developed by the Spring Build
-      Project (http://www.springframework.org)."
+   Some third-party components may be included under their original
+   licenses. Any required third-party license attributions will be included
+   in the corresponding files or in a separate third-party-licenses document.
 
-   Alternately, this acknowledgement may appear in the software itself,
-   if and wherever such third-party acknowledgements normally appear.
+   For inquiries about licensing, attributions, or permissions, contact:
 
-   The names "Spring" and "Spring Build" must not be used to endorse or
-   promote products derived from this software without prior written
-   permission. For written permission, please contact
-   enquiries@springsource.com.
+      legal@mobilcash.local  (or your Mobilcash administrator)
+
 

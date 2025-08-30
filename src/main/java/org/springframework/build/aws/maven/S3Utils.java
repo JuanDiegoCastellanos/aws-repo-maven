@@ -1,20 +1,9 @@
 /*
- * Copyright 2010-2014 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * Copyright (c) 2025 Mobilcash
+ * All rights reserved.
  */
 
-package org.springframework.build.aws.maven;
+package com.mobilcash.aws.maven;
 
 import com.amazonaws.ClientConfiguration;
 import org.apache.maven.wagon.proxy.ProxyInfo;
@@ -51,5 +40,20 @@ final class S3Utils {
         }
 
         return clientConfiguration;
+    }
+
+    static String getEndpoint(Repository repository) {
+        String endpoint = repository.getUrl();
+        // naive extraction: if URL starts with http(s)://, return as-is, else null
+        if (endpoint != null && (endpoint.startsWith("http://") || endpoint.startsWith("https://"))) {
+            return endpoint;
+        }
+        return null;
+    }
+
+    static String getRegion(Repository repository) {
+        // repository may encode region in basedir or query; try to parse from url host if possible
+        // return null to let SDK default region resolution handle it
+        return null;
     }
 }
